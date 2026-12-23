@@ -72,3 +72,38 @@ Vehicle
 
 Answers to README Questions:
 **Ovarriding getRegistrationNumber()**:Because we have already pronounced getRegistrationNumber as final im Vehicle, no subclass can override it or else,it will cause a compile-time error.
+
+
+## Question 3: Polymorphism (Staff Payroll)
+
+### How to Run
+``` bash
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### Output
+Payslips:
+```
+EMP01 - Adu Gyamfi (Full-Time Staff): GHS 4500.0
+EMP02 - Castello Lukeba (Full-Time Staff): GHS 5000.0
+EMP03 - Kvicha Kvaratskellia (Hourly Staff): GHS 4562.5
+EMP04 - Son Heug Min (Hourly Staff): GHS 2800.0
+EMP05 - Jose Mourinho (Commission Staff): GHS 3500.0
+EMP06 - Micheal Carrick (Intern): GHS 1200.0
+
+Total Payroll: GHS 21562.5
+
+Employee Descriptions:
+Adu Gyamfi is a full-time salaried employee.
+Castello Lukeba is a full-time salaried employee.
+Kvicha Kvaratskellia is paid hourly with overtime above 160 hours.
+Son Heug Min is paid hourly with overtime above 160 hours.
+Jose Mourinho earns a base salary plus commission on sales.
+Micheal Carrick is an intern receiving a monthly stipend.
+```
+Answers to README Questions
+**Why Employee.toString() calls getRole() and calculatePay()**: 
+Calling them inside toString() uses polymorphism, and that action will automatically allow Java to call each subclass's overridden version at runtime. 
+If we choose to allow toString() read this.monthlySalary directly, HourlyEmployee would show GHS 0.0 instead of their hourly or overtime pay, and CommissionEmployee would only show their base salary without adding their sales commission.
